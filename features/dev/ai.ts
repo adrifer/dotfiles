@@ -1,4 +1,4 @@
-import { feature } from "@adrifer/winix";
+import { feature, nix } from "@adrifer/winix";
 import { npmGlobals } from "../../lib/npm.ts";
 import { agentSkills } from "../../lib/skills.ts";
 
@@ -50,6 +50,31 @@ export const t3App = feature("t3-app", ({ windows }) => {
 });
 
 /** T3 server via npm on Linux, WSL and macOS. */
-export const t3Server = feature("t3-server", ({ home }) => {
+export const t3Server = feature("t3-server", ({ home, nixos, platforms }) => {
   npmGlobals(home, "t3");
+
+  // Shared libraries required by T3's bundled chrome-headless-shell on NixOS.
+  if (platforms.nixos.isActive) {
+    nixos.program("nix-ld", {
+      libraries: [
+        nix.pkg("glib"),
+        nix.pkg("nspr"),
+        nix.pkg("nss"),
+        nix.pkg("at-spi2-core"),
+        nix.pkg("dbus"),
+        nix.pkg("libx11"),
+        nix.pkg("libxcomposite"),
+        nix.pkg("libxdamage"),
+        nix.pkg("libxext"),
+        nix.pkg("libxfixes"),
+        nix.pkg("libxrandr"),
+        nix.pkg("libgbm"),
+        nix.pkg("expat"),
+        nix.pkg("libxcb"),
+        nix.pkg("libxkbcommon"),
+        nix.pkg("systemdLibs"),
+        nix.pkg("alsa-lib"),
+      ],
+    });
+  }
 });

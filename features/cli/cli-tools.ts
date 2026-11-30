@@ -24,6 +24,7 @@ export const cliTools = feature("cli-tools", ({ home }) => {
     "openssl",
     "icu",
     "mkcert",
+    "nssTools",
     "nixfmt",
     "nixd",
     nix.expr(
