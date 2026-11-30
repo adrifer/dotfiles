@@ -1,5 +1,6 @@
 import { feature } from "@adrifer/winix";
 import { npmGlobals } from "../../lib/npm.ts";
+import { agentSkills } from "../../lib/skills.ts";
 
 // AI coding tools, one feature per tool so hosts (and skills) can pick them.
 // They all update themselves.
@@ -24,6 +25,18 @@ export const claude = feature("claude", ({ home }) => {
 export const antigravity = feature("antigravity-cli", ({ home, windows }) => {
   windows.package("Google.AntigravityCLI");
   home.packages("antigravity-cli");
+});
+
+/**
+ * Every skill in skills/ for each AI tool on the host, in the folder it reads
+ * per platform. Adjust with `skills.remove(...)`/`skills.add(...)` in a role or
+ * host (see lib/skills.ts).
+ */
+export const skills = agentSkills({
+  claude: { feature: claude, home: ".claude/skills" },
+  codex: { feature: codex, home: ".codex/skills" },
+  copilot: { feature: copilot, home: ".copilot/skills", windows: ".copilot/skills" },
+  antigravity: { feature: antigravity, home: ".gemini/config/skills", windows: ".gemini/config/skills" },
 });
 
 /** T3 Code desktop app on Windows, started automatically at sign-in. */

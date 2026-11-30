@@ -14,10 +14,13 @@ through it, including fixes whose errors mention NixOS, `/nix/store`, or
 - Application config files live in `config/<tool>/` and stay editable; features
   link or copy them with paths relative to `winix.config.ts`
   (`./config/nvim`). Follow the active feature to find the actual source.
-  Agent skills live in `skills/`, binary files in `assets/`.
-- `lib/` holds plain helpers and constants that features share, never features
-  themselves: `dotfile()` for links into `config/`, `npmGlobals()`,
-  `dotnetTools()`, shell aliases, `gitIni()`, and `identity`/`stateVersion`.
+  Agent skills live in `skills/` (one folder with a `SKILL.md` each; every AI
+  tool gets every skill unless a role or host has `skills.remove(...)`), binary
+  files in `assets/`.
+- `lib/` holds plain helpers and constants that features share, never a tool's
+  own feature: `dotfile()` for links into `config/`, `npmGlobals()`,
+  `dotnetTools()`, shell aliases, `gitIni()`, `agentSkills()` (which builds
+  the `skills` feature in `features/dev/ai.ts`), and `identity`/`stateVersion`.
   Use them instead of writing those patterns out in a feature.
 - `.winix/` is generated (output, runtime, editor types). Change the TypeScript
   source, never the generated Nix files.
