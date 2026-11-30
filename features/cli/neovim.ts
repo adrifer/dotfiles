@@ -1,14 +1,13 @@
 import { feature } from "@adrifer/winix";
+import { dotfile, localAppData } from "../../lib/dotfiles.ts";
 
 export const neovim = feature("neovim", ({ home, windows }) => {
   home.packages("neovim");
   home.env({ EDITOR: "nvim" });
-  home.configFiles({
-    nvim: home.symlink("./config/nvim", { recursive: true }),
-  });
+  dotfile(home, "nvim");
 
   // Machine-wide MSI (Neovim has no per-user installer), so upgrades ask for UAC.
   windows.package("Neovim.Neovim");
   windows.env.set("EDITOR", "nvim");
-  windows.file.symlink(windows.knownFolder.localAppData("nvim"), "./config/nvim");
+  dotfile(windows, "nvim", { to: localAppData("nvim") });
 });

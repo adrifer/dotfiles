@@ -1,4 +1,5 @@
 import { host, platforms } from "@adrifer/winix";
+import { stateVersion } from "../lib/constants.ts";
 import { windowsNixosWsl } from "../features/system/windows-nixos-wsl.ts";
 import { wsl } from "../features/system/wsl.ts";
 import { dev } from "../roles/dev.ts";
@@ -12,7 +13,7 @@ import { work } from "../roles/work.ts";
  * development happens. Declared once so both Dev Boxes stay identical.
  */
 export const workDevbox = (name: string, wslName: string) => {
-  const linux = host(wslName, platforms.wsl({ stateVersion: "25.05" }), [
+  const linux = host(wslName, platforms.wsl({ stateVersion }), [
     everywhere(),
     dev(),
     work(),

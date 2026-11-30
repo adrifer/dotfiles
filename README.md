@@ -15,6 +15,7 @@ editing rules and authoring checks.
 | [roles/](roles/) | What a kind of machine gets (everywhere, dev, personal, work, OS basics) |
 | [features/](features/) | One file per tool or topic, covering every OS it supports |
 | [config/](config/) | Application config files that features link or copy, one folder per tool |
+| [lib/](lib/) | Helpers and constants features share (config links, npm and .NET tools, aliases, Git, identity) |
 | [skills/](skills/) | Agent skills linked into `~/.agents/skills` |
 | [assets/](assets/) | Wallpapers and other binary files |
 | [setup/](setup/) | First-run setup scripts for Windows and Linux |

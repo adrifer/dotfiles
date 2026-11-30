@@ -1,4 +1,5 @@
 import { feature, nix } from "@adrifer/winix";
+import { identity } from "../../lib/constants.ts";
 
 export const lxc = feature("lxc", ({ nixos }) => {
   nixos.boot({
@@ -33,10 +34,7 @@ export const lxc = feature("lxc", ({ nixos }) => {
   });
   nixos.program("git", {
     config: {
-      user: {
-        name: "Adrian Fernandez",
-        email: "tracker086@outlook.com",
-      },
+      user: identity.personal,
     },
   });
   nixos.users({

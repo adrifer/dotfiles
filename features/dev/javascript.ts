@@ -1,68 +1,9 @@
-import { feature, nix, type HomeHelper } from "@adrifer/winix";
-
-export type NpmGlobalPackage = string | { pkg: string; bin: string };
-
-const npmGlobalPkgs: NpmGlobalPackage[] = [
-  { pkg: "@github/copilot", bin: "copilot" },
-  { pkg: "@openai/codex", bin: "codex" },
-  { pkg: "@anthropic-ai/claude-code", bin: "claude" },
-];
-
-function normalizeNpmGlobalPackage(entry: NpmGlobalPackage): { pkg: string; bin: string } {
-  if (typeof entry !== "string") return entry;
-  const withoutScope = entry.startsWith("@") ? entry.slice(entry.indexOf("/") + 1) : entry;
-  const atIndex = withoutScope.indexOf("@");
-  const bin = atIndex > 0 ? withoutScope.slice(0, atIndex) : withoutScope;
-  return { pkg: entry, bin };
-}
-
-function defaultActivationName(entries: ReadonlyArray<{ bin: string }>): string {
-  const slug = entries.map((e) => e.bin.replace(/[^a-zA-Z0-9]+/g, "_")).join("_");
-  return `installNpmGlobal_${slug}`;
-}
-
-/**
- * Installs one or more npm packages globally into ~/.npm-global during Home
- * Manager activation when their binaries are not yet present. Missing packages
- * are batched into a single `npm i -g` call and respect Home Manager dry runs.
- * Requires the `javascript` feature on the host.
- */
-export function npmGlobalPackages(
-  home: HomeHelper,
-  pkgs: NpmGlobalPackage | ReadonlyArray<NpmGlobalPackage>,
-  activationName?: string,
-): void {
-  if (!javascript.isActive) {
-    throw new Error("npmGlobalPackages() requires the `javascript` feature on this host");
-  }
-  const entries = (Array.isArray(pkgs) ? pkgs : [pkgs]).map(normalizeNpmGlobalPackage);
-  if (entries.length === 0) return;
-
-  const checks = entries
-    .map(({ pkg, bin }) =>
-      `if [ ! -x "\${config.home.homeDirectory}/.npm-global/bin/${bin}" ]; then\n  missing+=('${pkg}')\nfi`,
-    )
-    .join("\n");
-
-  home.activation(activationName ?? defaultActivationName(entries), {
-    after: ["writeBoundary", "ensureWritableNpmrc"],
-    script: [
-      `export NPM_CONFIG_PREFIX="\${config.home.homeDirectory}/.npm-global"`,
-      `export PATH="\${pkgs.nodejs_24}/bin:$PATH"`,
-      `missing=()`,
-      checks,
-      `if [ ''\${#missing[@]} -gt 0 ]; then`,
-      `  run \${pkgs.nodejs_24}/bin/npm i -g "''\${missing[@]}"`,
-      `fi`,
-    ].join("\n"),
-  });
-}
+import { feature, nix } from "@adrifer/winix";
+import { nodejs, npmSetup } from "../../lib/npm.ts";
 
 export const javascript = feature("javascript", ({ home, windows }) => {
-  // Windows: Node through NVM for Windows, and GitHub Copilot CLI (npm globals
-  // below are Linux/macOS only). Both update themselves.
+  // Windows: Node through NVM for Windows, which updates itself.
   windows.package("CoreyButler.NVMforWindows", { version: "any" });
-  windows.package("GitHub.Copilot", { version: "any" });
 
   home.packages(
     // Temporary workaround until Bun 1.4 is available in nixpkgs.
@@ -104,30 +45,15 @@ export const javascript = feature("javascript", ({ home, windows }) => {
         license: "mit",
       },
     }),
-    "nodejs_24",
+    nodejs,
     "pnpm",
   );
   home.env({
-    NPM_CONFIG_PREFIX: nix.homePath(".npm-global"),
-    NPM_CONFIG_USERCONFIG: nix.homePath(".config/npm/npmrc"),
     // Prevent pnpm from self-downloading the packageManager version from a private project registry.
     PNPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS: "false",
     PNPM_HOME: nix.homePath(".local/share/pnpm"),
   });
-  home.path(
-    nix.homePath(".npm-global/bin"),
-    nix.homePath(".local/share/pnpm"),
-  );
-  home.activation("ensureWritableNpmrc", {
-    script: `
-      mkdir -p "\${config.home.homeDirectory}/.config/npm"
-      touch "\${config.home.homeDirectory}/.config/npm/npmrc"
-      chmod 600 "\${config.home.homeDirectory}/.config/npm/npmrc"
-      # Keep this idempotent so repeated activations do not duplicate the setting.
-      if ! grep -q '^manage-package-manager-versions=' "\${config.home.homeDirectory}/.config/npm/npmrc"; then
-        printf '\\nmanage-package-manager-versions=false\\n' >> "\${config.home.homeDirectory}/.config/npm/npmrc"
-      fi
-    `,
-  });
-  npmGlobalPackages(home, npmGlobalPkgs, "installNpmGlobalPkgs");
+  // npm: the ~/.npm-global prefix, its PATH entry and npmrc.
+  npmSetup(home);
+  home.path(nix.homePath(".local/share/pnpm"));
 });

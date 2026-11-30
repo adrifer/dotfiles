@@ -1,7 +1,5 @@
-import { feature, nix, type HomeHelper } from "@adrifer/winix";
-
-const dotfile = (home: HomeHelper, name: string) =>
-  home.symlink(`./config/${name}`, { recursive: true });
+import { feature, nix } from "@adrifer/winix";
+import { dotfile } from "../../lib/dotfiles.ts";
 
 /**
  * Everyday command-line tools without a feature of their own (Linux, WSL and
@@ -34,8 +32,5 @@ export const cliTools = feature("cli-tools", ({ home }) => {
     "python3",
     "gnumake",
   );
-  home.configFiles({
-    btop: dotfile(home, "btop"),
-    yazi: dotfile(home, "yazi"),
-  });
+  dotfile(home, "btop", "yazi");
 });

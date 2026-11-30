@@ -1,4 +1,5 @@
 import { feature } from "@adrifer/winix";
+import { dotfile, localAppData } from "../../lib/dotfiles.ts";
 
 /**
  * winget's own settings: prefer per-user installers. Personal machines only;
@@ -8,10 +9,7 @@ import { feature } from "@adrifer/winix";
  * install moves to user scope only after uninstalling it once (elevated).
  */
 export const winget = feature("winget", ({ windows }) => {
-  windows.file.symlink(
-    windows.knownFolder.localAppData(
-      "Packages\\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\\LocalState\\settings.json",
-    ),
-    "./config/winget/settings.json",
-  );
+  dotfile(windows, "winget/settings.json", {
+    to: localAppData("Packages\\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\\LocalState\\settings.json"),
+  });
 });

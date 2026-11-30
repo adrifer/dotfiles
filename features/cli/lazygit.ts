@@ -1,14 +1,10 @@
 import { feature } from "@adrifer/winix";
+import { dotfile, localAppData } from "../../lib/dotfiles.ts";
 
 export const lazygit = feature("lazygit", ({ home, windows }) => {
   home.packages("lazygit");
-  home.configFiles({
-    lazygit: home.symlink("./config/lazygit", { recursive: true }),
-  });
+  dotfile(home, "lazygit");
 
   windows.package("JesseDuffield.lazygit");
-  windows.file.symlink(
-    windows.knownFolder.localAppData("lazygit/config.yml"),
-    "./config/lazygit/config.yml",
-  );
+  dotfile(windows, "lazygit/config.yml", { to: localAppData("lazygit/config.yml") });
 });

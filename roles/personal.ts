@@ -1,7 +1,7 @@
 import { profile } from "@adrifer/winix";
 import { personalApps } from "../features/apps/personal-apps.ts";
 import { sonarctl } from "../features/apps/sonarctl.ts";
-import { t3App } from "../features/apps/t3.ts";
+import { t3App } from "../features/dev/ai.ts";
 import { komorebi } from "../features/desktop/komorebi.ts";
 import { winget } from "../features/desktop/winget.ts";
 

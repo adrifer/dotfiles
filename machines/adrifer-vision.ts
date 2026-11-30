@@ -1,5 +1,6 @@
 import { host, platforms } from "@adrifer/winix";
-import { antigravityCli } from "../features/dev/antigravity.ts";
+import { stateVersion } from "../lib/constants.ts";
+import { antigravity } from "../features/dev/ai.ts";
 import { docker } from "../features/dev/docker.ts";
 import { dotnet } from "../features/dev/dotnet.ts";
 import { rust } from "../features/dev/rust.ts";
@@ -14,7 +15,7 @@ import { personal } from "../roles/personal.ts";
 import { windowsDesktop } from "../roles/windows-desktop.ts";
 
 /** Personal desktop PC: Windows, plus NixOS in its "NixOS" WSL distro. */
-const linux = host("wsl", platforms.wsl({ stateVersion: "25.05" }), ({ home }) => {
+const linux = host("wsl", platforms.wsl({ stateVersion }), ({ home }) => {
   home.packages("ffmpeg-full");
 
   return [
@@ -28,7 +29,7 @@ const linux = host("wsl", platforms.wsl({ stateVersion: "25.05" }), ({ home }) =
     rust(),
     docker(adrifer),
     // Trying out Antigravity CLI on this PC only, for now.
-    antigravityCli(),
+    antigravity(),
   ];
 });
 
@@ -54,7 +55,7 @@ const windows = host("ADRIFER-VISION", platforms.windows(), ({ windows }) => {
     windowsNixosWsl(linux),
     // LAN reverse proxy to T3 in WSL (this network only).
     t3WslProxy(),
-    antigravityCli(),
+    antigravity(),
   ];
 });
 

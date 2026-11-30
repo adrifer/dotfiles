@@ -1,4 +1,5 @@
 import { feature, nix } from "@adrifer/winix";
+import { stateVersion } from "../../lib/constants.ts";
 
 export const syncthingLxc = feature("syncthing-lxc", ({ nixos }) => {
   nixos.networking({
@@ -68,7 +69,7 @@ export const syncthingLxc = feature("syncthing-lxc", ({ nixos }) => {
   });
   nixos({
     system: {
-      stateVersion: "25.05",
+      stateVersion,
     },
   });
 });

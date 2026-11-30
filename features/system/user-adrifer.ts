@@ -1,4 +1,5 @@
 import { account } from "@adrifer/winix";
+import { stateVersion } from "../../lib/constants.ts";
 
 /**
  * Primary user account. Context-aware: adjusts home directory,
@@ -7,6 +8,6 @@ import { account } from "@adrifer/winix";
 export const adrifer = account.user("adrifer", () => ({
   admin: true,
   shell: "zsh",
-  stateVersion: "25.05",
+  stateVersion,
   wslDefault: true,
 }));

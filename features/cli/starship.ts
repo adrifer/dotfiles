@@ -1,13 +1,11 @@
 import { feature } from "@adrifer/winix";
+import { dotfile, userProfile } from "../../lib/dotfiles.ts";
 
 export const starship = feature("starship", ({ home, windows }) => {
   // Windows keeps its own powerline theme; the PowerShell profile points
   // STARSHIP_CONFIG at this link.
   windows.package("Starship.Starship");
-  windows.file.symlink(
-    windows.knownFolder.userProfile(".config/starship.toml"),
-    "./config/starship/starship.windows.toml",
-  );
+  dotfile(windows, "starship/starship.windows.toml", { to: userProfile(".config/starship.toml") });
 
   // Linux and macOS: Home Manager installs starship and writes starship.toml.
   home.program("starship", {

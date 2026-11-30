@@ -1,9 +1,8 @@
 import { feature, nix } from "@adrifer/winix";
+import { dotfile } from "../../lib/dotfiles.ts";
 
 export const herdr = feature("herdr", ({ home }) => {
-  home.configFiles({
-    "herdr/config.toml": home.symlink("./config/herdr/config.toml", { force: true }),
-  });
+  dotfile(home, "herdr/config.toml", { force: true });
   home.packages(
     nix.binaryRelease({
       name: "herdr",

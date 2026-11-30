@@ -1,4 +1,5 @@
 import { feature, nix } from "@adrifer/winix";
+import { dotfile } from "../../lib/dotfiles.ts";
 
 export const macos = feature("macos", ({ darwin, home }) => {
   darwin.security({
@@ -41,7 +42,5 @@ export const macos = feature("macos", ({ darwin, home }) => {
 
   // Terminal: Ghostty with the Nerd Font the prompt and eza icons use.
   home.packages("nerd-fonts.jetbrains-mono");
-  home.configFiles({
-    ghostty: home.symlink("./config/ghostty", { recursive: true }),
-  });
+  dotfile(home, "ghostty");
 });

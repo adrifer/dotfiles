@@ -1,5 +1,5 @@
 import { profile } from "@adrifer/winix";
-import { t3Server } from "../features/apps/t3.ts";
+import { claude, codex, copilot, t3Server } from "../features/dev/ai.ts";
 import { javascript } from "../features/dev/javascript.ts";
 import { playwright } from "../features/dev/playwright.ts";
 
@@ -10,6 +10,9 @@ import { playwright } from "../features/dev/playwright.ts";
  */
 export const dev = profile("dev", [
   javascript(),
+  copilot(),
+  codex(),
+  claude(),
   t3Server(),
   playwright(),
 ]);
