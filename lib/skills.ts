@@ -53,8 +53,8 @@ interface Rule {
  * The links are live: edits in the checkout apply at once, and anything a skill
  * writes into its folder is tracked in git (shared across machines on purpose).
  * Copilot also reads ~/.claude/skills, so a skill on for Claude is on for
- * Copilot too. On Windows, Winix doesn't remove links it no longer declares:
- * delete a removed skill's old link by hand.
+ * Copilot too. A removed skill's links go on the next switch, on every platform
+ * (on Windows, after confirming the plan's "- remove" rows).
  */
 export function agentSkills<const T extends Record<string, HarnessDirs>>(harnesses: T): SkillsFeature<keyof T & string> {
   // Rules are empty marker features: including one makes it active on that host.
