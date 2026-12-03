@@ -48,18 +48,18 @@
     },
     "Google.AntigravityCLI": {
       "source": "winget",
-      "version": "1.5.18",
-      "resolvedAt": "2026-11-27T05:38:08.691Z"
+      "version": "1.5.23",
+      "resolvedAt": "2026-12-03T19:04:14.951Z"
     },
     "Hanselman.WingetTUI": {
       "source": "winget",
-      "version": "0.15.0",
-      "resolvedAt": "2026-11-11T19:58:03.717Z"
+      "version": "0.15.1",
+      "resolvedAt": "2026-12-03T19:04:14.951Z"
     },
     "JesseDuffield.lazygit": {
       "source": "winget",
-      "version": "0.66.3",
-      "resolvedAt": "2026-11-23T19:06:19.750Z"
+      "version": "0.67.0",
+      "resolvedAt": "2026-12-03T19:04:14.951Z"
     },
     "LGUG2Z.komorebi": {
       "source": "winget",
@@ -98,8 +98,8 @@
     },
     "Microsoft.WindowsApp": {
       "source": "winget",
-      "version": "2.0.1601.0",
-      "resolvedAt": "2026-11-21T01:53:34.560Z"
+      "version": "2.0.1747.0",
+      "resolvedAt": "2026-12-03T19:04:14.951Z"
     },
     "Microsoft.WindowsTerminal.Preview": {
       "source": "winget",
@@ -108,8 +108,8 @@
     },
     "Neovim.Neovim": {
       "source": "winget",
-      "version": "0.12.6",
-      "resolvedAt": "2026-11-19T06:12:48.403Z"
+      "version": "0.12.7",
+      "resolvedAt": "2026-12-03T19:04:14.951Z"
     },
     "Obsidian.Obsidian": {
       "source": "winget",
@@ -118,8 +118,8 @@
     },
     "Proton.ProtonPass": {
       "source": "winget",
-      "version": "1.44.1",
-      "resolvedAt": "2026-11-28T04:17:37.838Z"
+      "version": "1.45.0",
+      "resolvedAt": "2026-12-03T19:04:14.951Z"
     },
     "Proton.ProtonVPN": {
       "source": "winget",
@@ -213,8 +213,8 @@
     "4e85ed3b0d037a5ad7037ba1416bc760311923803957f22211ebf2ebd93e4055": {
       "repository": "https://github.com/adrifer/dotfiles.git",
       "ref": "main",
-      "revision": "4a9e49f999ca289935ac3934c2b3f7c614803374",
-      "resolvedAt": "2026-11-28T04:50:21.042Z"
+      "revision": "99a619cbb3e98c92eb3d81be1eae6dccda7a2694",
+      "resolvedAt": "2026-12-03T19:04:14.951Z"
     }
   }
 }
