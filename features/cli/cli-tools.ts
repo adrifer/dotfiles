@@ -28,7 +28,7 @@ export const cliTools = feature("cli-tools", ({ home }) => {
     "nixfmt",
     "nixd",
     nix.expr(
-      "(pkgs.stable.azure-cli.withExtensions [ pkgs.stable.azure-cli.extensions.azure-devops ])",
+      "(pkgs.azure-cli.withExtensions [ pkgs.azure-cli.extensions.azure-devops ])",
     ),
     "python3",
     "gnumake",

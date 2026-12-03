@@ -7,7 +7,7 @@ import { workDevbox } from "./machines/work-devbox.ts";
 export default workspace({
   inputs: defineInputs({
     nixpkgs: "nixos-unstable",
-    nixpkgsStable: input("github:NixOS/nixpkgs/nixos-26.05", {
+    nixpkgsStable: input("github:NixOS/nixpkgs/nixos-26.11", {
       nixName: "nixpkgs-stable",
     }),
     nixosWsl: input("github:nix-community/NixOS-WSL", {
