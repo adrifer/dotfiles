@@ -20,11 +20,13 @@ export const workDevbox = (name: string, wslName: string) => {
     linuxSystem(),
     wsl(),
   ]);
-  const windows = host(name, platforms.windows(), [
-    everywhere(),
-    work(),
-    windowsDesktop(),
-    windowsNixosWsl(linux),
-  ]);
+  const windows = host(name, platforms.windows(), ({ windows }) => {
+    windows.wallpaper({
+      source: "./assets/wallpapers/devbox_wallpaper.png",
+      style: "Fill",
+    });
+
+    return [everywhere(), work(), windowsDesktop(), windowsNixosWsl(linux)];
+  });
   return [windows, linux];
 };
