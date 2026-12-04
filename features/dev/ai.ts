@@ -1,6 +1,7 @@
 import { feature, nix } from "@adrifer/winix";
 import { npmGlobals } from "../../lib/npm.ts";
 import { agentSkills } from "../../lib/skills.ts";
+import { adrifer } from "../system/user-adrifer.ts";
 
 // AI coding tools, one feature per tool so hosts (and skills) can pick them.
 // They all update themselves.
@@ -53,8 +54,12 @@ export const t3App = feature("t3-app", ({ windows }) => {
 export const t3Server = feature("t3-server", ({ home, nixos, platforms }) => {
   npmGlobals(home, "t3");
 
-  // Shared libraries required by T3's bundled chrome-headless-shell on NixOS.
   if (platforms.nixos.isActive) {
+    // `t3 up` installs a systemd user service and refuses to unless lingering
+    // is on, so the service keeps running without a login session.
+    nixos({ users: { users: { [adrifer.name]: { linger: true } } } });
+
+    // Shared libraries required by T3's bundled chrome-headless-shell on NixOS.
     nixos.program("nix-ld", {
       libraries: [
         nix.pkg("glib"),
