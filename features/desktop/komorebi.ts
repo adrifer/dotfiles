@@ -12,6 +12,9 @@ export const komorebi = feature("komorebi", ({ windows }) => {
   const startWhkd = dotfile(windows, "komorebi/start-whkd.ps1", {
     to: userProfile(".config/komorebi/start-whkd.ps1"),
   });
+  const fixChromiumOffset = dotfile(windows, "komorebi/fix-chromium-offset.ps1", {
+    to: userProfile(".config/komorebi/fix-chromium-offset.ps1"),
+  });
 
   // Logon tasks: they start right after sign-in instead of after every other
   // startup entry, like the Startup folder.
@@ -30,6 +33,6 @@ export const komorebi = feature("komorebi", ({ windows }) => {
     ],
     // No console window at all (pwsh -WindowStyle Hidden still flashes one).
     windowStyle: "hidden",
-    dependsOn: [whkdPackage, whkdConfig],
+    dependsOn: [whkdPackage, whkdConfig, fixChromiumOffset],
   });
 });

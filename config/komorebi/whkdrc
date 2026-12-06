@@ -57,7 +57,7 @@ alt + f                 : komorebic toggle-maximize
 alt + g                 : komorebic toggle-monocle
 
 # Window manager options
-alt + shift + r         : komorebic retile
+alt + shift + r         : komorebic retile; & "$env:USERPROFILE\.config\komorebi\fix-chromium-offset.ps1"
 alt + p                 : komorebic toggle-pause
 
 # Layouts
