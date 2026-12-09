@@ -7,6 +7,7 @@ import { work } from "../../roles/work.ts";
 export const git = feature("git", ({ home, windows }) => {
   // One settings object for both: Home Manager's git module and Windows' .gitconfig.
   const settings: GitSettings = {
+    core: { symlinks: true },
     init: { defaultBranch: "main" },
     user: identity.personal,
     ...(work.isActive && {
