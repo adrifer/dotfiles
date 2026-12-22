@@ -208,13 +208,5 @@
       "sha256": "f82eb19021d8c5811a485691a41285565f3e901a7446ba4696d79492e86e72c9",
       "resolvedAt": "2026-12-15T20:27:26.372Z"
     }
-  },
-  "wslRepositories": {
-    "4e85ed3b0d037a5ad7037ba1416bc760311923803957f22211ebf2ebd93e4055": {
-      "repository": "https://github.com/adrifer/dotfiles.git",
-      "ref": "main",
-      "revision": "a9407d5cffef3eae6283fe85d9158bd9cc662be0",
-      "resolvedAt": "2026-12-22T00:29:33.830Z"
-    }
   }
 }
